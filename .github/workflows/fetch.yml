@@ -2,8 +2,8 @@ name: 울산 ASOS 일자료 수집
 
 on:
   schedule:
-    - cron: '10 0 * * *'   # 매일 09:10 (한국시간)
-    - cron: '10 6 * * *'   # 매일 15:10 (한국시간) — 아침 실행이 밀리거나 빠질 때 대비
+    - cron: '17 0,3,6,9 * * *'   # 매일 09:17·12:17·15:17·18:17 (한국시간)
+    # GitHub 사정으로 몇 시간씩 늦게 시작한다. 한 번 못 받아도 다음 번이 채우도록 네 번 돌린다.
   workflow_dispatch:        # Actions 화면에서 수동 실행 가능
 
 permissions:
@@ -16,9 +16,10 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: 기상청 API에서 받기
